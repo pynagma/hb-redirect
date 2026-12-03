@@ -1,0 +1,30 @@
+<!doctype html>
+<!--
+  Pagina di rimbalzo per il redirect di Enable Banking: la banca torna qui con ?code=...&state=...
+  e la pagina riapre l'app Home Banking con gli stessi parametri (homebanking://enablebanking/callback).
+  Nessuna risorsa esterna né analytics: i parametri non lasciano il browser.
+  Da pubblicare con GitHub Pages (Settings → Pages → branch main, cartella /docs) e da registrare
+  nel Control Panel di Enable Banking come redirect URL, es. https://<utente>.github.io/Home-Banking/enablebanking/
+-->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Home Banking</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; text-align: center; }
+    a { display: inline-block; margin-top: 1.5rem; padding: 0.8rem 1.5rem; border-radius: 2rem;
+        background: #6650a4; color: #fff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <p>Autorizzazione completata. Torna all'app per continuare.</p>
+  <a id="open">Apri Home Banking</a>
+  <script>
+    var target = "homebanking://enablebanking/callback" + window.location.search;
+    document.getElementById("open").href = target;
+    window.location.replace(target);
+  </script>
+</body>
+</html>
